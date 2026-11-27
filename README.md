@@ -1,6 +1,8 @@
 # CRM Sales Performance & Strategic Analysis
 
-**Proyecto 01 · Portafolio de Data Analytics**  
+**Español** | [English](README_EN.md)
+
+**Análisis de Datos e Inteligencia de Negocio**  
 **Autor:** Jesús Perdomo  
 **Tecnologías:** SQL · Google BigQuery · Looker Studio
 

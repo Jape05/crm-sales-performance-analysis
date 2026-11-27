@@ -1,6 +1,8 @@
 # CRM Sales Performance & Strategic Analysis
 
-**Project 01 · Data Analytics Portfolio**  
+[Español](README.md) | **English**
+
+**Data Analytics & Business Intelligence**  
 **Author:** Jesús Perdomo  
 **Technologies:** SQL · Google BigQuery · Looker Studio
 
