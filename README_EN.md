@@ -4,6 +4,9 @@
 **Author:** Jesús Perdomo  
 **Technologies:** SQL · Google BigQuery · Looker Studio
 
+
+**[View interactive Looker Studio report](https://datastudio.google.com/reporting/e0247e6f-8f07-4b9e-b640-5f2e8107d05e)**
+
 ## 1. Executive Summary
 
 An end-to-end sales analytics project for a B2B technology products business, based on 8,800 CRM opportunities. The objective is to turn data into actionable information about sales performance, agent effectiveness, temporal trends and business concentration.
@@ -91,6 +94,8 @@ Queries were reconstructed or adapted to GoogleSQL and their execution was check
 
 ### 8.1 Commercial Performance
 
+![Commercial Performance](dashboards/01_commercial_performance.png)
+
 | Metric | Result |
 |---|---:|
 | Total Opportunities | 8,800 |
@@ -103,17 +108,23 @@ Queries were reconstructed or adapted to GoogleSQL and their execution was check
 
 ### 8.2 Conversion & Sales Effectiveness
 
+![Conversion & Sales Effectiveness](dashboards/02_conversion_effectiveness.png)
+
 Win Rate = Won / (Won + Lost); Loss Rate = Lost / (Won + Lost). Open opportunities are excluded.
 
 Of 6,711 closed opportunities, 63.15% were won and 36.85% were lost. Hayden Neloms leads conversion (70.39%; 152 closures), while Darcel Schlecht leads volume (553 closures; 63.11% conversion). Volume and effectiveness should be evaluated together.
 
 ### 8.3 Temporal Sales Analysis
 
+![Temporal Sales Analysis](dashboards/03_temporal_sales_analysis.png)
+
 June leads won deal value ($1,338,466) and conversion (82.84%). July has the lowest won deal value ($696,932), a 47.93% decrease from June. April has the lowest conversion (48.63%).
 
 March, June, September and December show conversion rates of 82.07%, 82.84%, 79.21% and 78.49%. This pattern coincides with quarter ends, but ten months of data cannot establish seasonality or causation.
 
 ### 8.4 Strategic Sales Analysis
+
+![Strategic Sales Analysis](dashboards/04_strategic_sales_analysis.png)
 
 | Metric | Result |
 |---|---|
@@ -150,19 +161,21 @@ The project combines data preparation, SQL and visualization to distinguish sale
 
 ## 12. Repository and Access
 
-Proposed publication structure:
+Repository structure:
 
 ```text
-CRM-Sales-Analytics/
+crm-sales-performance-analysis/
+├── dashboards/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── sql/
 ├── README.md
-├── README_ES.md
-├── sql/                  # Seven SQL files
-├── dashboards/           # Four final screenshots
-└── documentation/        # Supporting materials
+└── README_EN.md
 ```
 
-**Interactive dashboard:** public Looker Studio link to be added.
+**Interactive dashboard:** [Looker Studio](https://datastudio.google.com/reporting/e0247e6f-8f07-4b9e-b640-5f2e8107d05e).
 
-**Data:** available from the Maven Analytics source above. Verify usage terms before redistributing CSV files.
+**Data:** original source: Maven Analytics (link in section 3). Original and processed CSV files are organized in `data/raw/` and `data/processed/`. See the original source for usage terms.
 
-**Reproduction:** import the four tables into BigQuery using DATE fields and numeric monetary values; parse Spanish number and date formats in the transformed CSV before loading. Run the seven scripts in order, review results and connect Looker Studio to the resulting model.
+**Reproduction:** import the four tables into BigQuery using DATE fields and numeric monetary values; parse Spanish number and date formats in the transformed CSV before loading. The validated scripts use `DataSet_CRMsales.sales_pipeline` as the central table. To reproduce pre-cleaning checks, first load the original version; for final analyses, use the processed version. Stage 3 does not overwrite the table.

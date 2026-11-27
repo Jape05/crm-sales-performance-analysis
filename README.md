@@ -4,6 +4,9 @@
 **Autor:** Jesús Perdomo  
 **Tecnologías:** SQL · Google BigQuery · Looker Studio
 
+
+**[Ver informe interactivo en Looker Studio](https://datastudio.google.com/reporting/e0247e6f-8f07-4b9e-b640-5f2e8107d05e)**
+
 ## 1. Resumen ejecutivo
 
 Proyecto integral de análisis comercial de una empresa B2B de productos tecnológicos, basado en 8.800 oportunidades de un CRM. El objetivo es convertir los datos en información útil para evaluar el rendimiento comercial, la efectividad de los vendedores, las tendencias temporales y la concentración del negocio.
@@ -91,6 +94,8 @@ Las consultas se reconstruyeron o adaptaron a GoogleSQL y el autor comprobó su 
 
 ### 8.1 Commercial Performance
 
+![Commercial Performance](dashboards/01_commercial_performance.png)
+
 | Indicador | Resultado |
 |---|---:|
 | Total Opportunities | 8.800 |
@@ -103,17 +108,23 @@ Las consultas se reconstruyeron o adaptaron a GoogleSQL y el autor comprobó su 
 
 ### 8.2 Conversion & Sales Effectiveness
 
+![Conversion & Sales Effectiveness](dashboards/02_conversion_effectiveness.png)
+
 Win Rate = Won / (Won + Lost); Loss Rate = Lost / (Won + Lost). Se excluyen las oportunidades abiertas.
 
 De 6.711 oportunidades cerradas, el 63,15 % se ganó y el 36,85 % se perdió. Hayden Neloms lidera la conversión (70,39 %; 152 cierres), mientras que Darcel Schlecht lidera el volumen (553 cierres; 63,11 % de conversión). Volumen y efectividad deben evaluarse conjuntamente.
 
 ### 8.3 Temporal Sales Analysis
 
+![Temporal Sales Analysis](dashboards/03_temporal_sales_analysis.png)
+
 Junio lidera el valor ganado ($1.338.466) y la conversión (82,84 %). Julio registra el menor valor ganado ($696.932), un descenso del 47,93 % respecto a junio. Abril registra la menor conversión (48,63 %).
 
 Los meses de marzo, junio, septiembre y diciembre presentan conversiones de 82,07 %, 82,84 %, 79,21 % y 78,49 %. El patrón coincide con cierres trimestrales, pero diez meses no permiten demostrar estacionalidad ni causalidad.
 
 ### 8.4 Strategic Sales Analysis
+
+![Strategic Sales Analysis](dashboards/04_strategic_sales_analysis.png)
 
 | Indicador | Resultado |
 |---|---|
@@ -150,19 +161,21 @@ El proyecto integra preparación de datos, SQL y visualización para distinguir 
 
 ## 12. Repositorio y acceso
 
-Estructura propuesta para la publicación:
+Estructura del repositorio:
 
 ```text
-CRM-Sales-Analytics/
+crm-sales-performance-analysis/
+├── dashboards/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── sql/
 ├── README.md
-├── README_ES.md
-├── sql/                  # Siete archivos SQL
-├── dashboards/           # Cuatro capturas finales
-└── documentation/        # Material complementario
+└── README_EN.md
 ```
 
-**Dashboard interactivo:** pendiente de incorporar el enlace público de Looker Studio.
+**Dashboard interactivo:** [Looker Studio](https://datastudio.google.com/reporting/e0247e6f-8f07-4b9e-b640-5f2e8107d05e).
 
-**Datos:** disponibles en la fuente Maven Analytics indicada arriba. Antes de redistribuir los CSV, verificar sus condiciones de uso.
+**Datos:** fuente original Maven Analytics (enlace en la sección 3). Los CSV originales y transformados se organizan en `data/raw/` y `data/processed/`. Consultar las condiciones de uso en la fuente original.
 
-**Reproducción:** importar las cuatro tablas en BigQuery con fechas DATE e importes numéricos; interpretar los separadores españoles del CSV transformado antes de cargarlo. Ejecutar los siete scripts en orden, revisando los resultados y conectando Looker Studio al modelo resultante.
+**Reproducción:** importar las cuatro tablas en BigQuery con fechas DATE e importes numéricos; interpretar los separadores españoles del CSV transformado antes de cargarlo. Los scripts validados utilizan `DataSet_CRMsales.sales_pipeline` como tabla central. Para reproducir las validaciones previas a la limpieza, cargar primero la versión original; para reproducir los análisis finales, utilizar la versión transformada. La etapa 3 no sobrescribe la tabla.
